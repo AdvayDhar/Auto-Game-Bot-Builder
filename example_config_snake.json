@@ -1,0 +1,89 @@
+{
+  "game_name": "Snake",
+  "controls": {
+    "available_keys": ["w", "a", "s", "d", "space", "enter"],
+    "mappings": {
+      "w": "Move snake up",
+      "s": "Move snake down",
+      "a": "Move snake left",
+      "d": "Move snake right",
+      "space": "Pause game",
+      "enter": "Start/Restart game"
+    },
+    "description": "WASD controls for directional movement"
+  },
+  "resources": {
+    "score": {
+      "type": "numeric",
+      "location": "top-left",
+      "detection": "OCR or color pattern"
+    },
+    "apple": {
+      "type": "collectible",
+      "detection": "red color region",
+      "value": "+10 points"
+    },
+    "snake_body": {
+      "type": "player",
+      "detection": "green color trail"
+    },
+    "walls": {
+      "type": "obstacle",
+      "detection": "game boundaries"
+    }
+  },
+  "common_patterns": {
+    "game_not_started": {
+      "detection": "Look for 'Press ENTER to start' or menu screen",
+      "action": "Press ENTER key"
+    },
+    "game_over": {
+      "detection": "Look for 'Game Over' text or score screen",
+      "action": "Press ENTER to restart"
+    },
+    "pause_menu": {
+      "detection": "Look for 'Paused' text",
+      "action": "Press space to resume"
+    }
+  },
+  "trigger_strategy": {
+    "screenshot_interval_seconds": 2,
+    "video_triggers": [
+      "death",
+      "high_score_achieved",
+      "got_stuck",
+      "ate_apple"
+    ],
+    "screenshot_triggers": [
+      "menu_appear",
+      "game_state_change",
+      "new_high_score"
+    ],
+    "data_to_include": [
+      "score",
+      "snake_length",
+      "apple_distance",
+      "time_alive"
+    ]
+  },
+  "game_type": "fast_paced",
+  "behavior_rules": {
+    "priority_1": "Avoid self-collision",
+    "priority_2": "Avoid walls",
+    "priority_3": "Move toward apple",
+    "priority_4": "Maintain safe distance from tail"
+  },
+  "learning_observations": [
+    "Snake dies when hitting walls",
+    "Snake dies when hitting own body",
+    "Eating apples increases score and length",
+    "Game speeds up as score increases",
+    "Optimal path is to spiral inward"
+  ],
+  "optimization_strategies": [
+    "Use A* pathfinding to apple",
+    "Predict future positions to avoid traps",
+    "Maintain safe space for maneuvering",
+    "Avoid creating enclosed spaces"
+  ]
+}
